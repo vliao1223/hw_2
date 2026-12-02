@@ -212,7 +212,7 @@ def createQRCodeUpload(request):
     lecture = None
     decodedqr = decodeQR(photo)
     if decodedqr:
-        lecture = Lecture.objects.filter(qr_identifier=decodedqr).first()
+        lecture = Lecture.objects.filter(qr_identifier=decodedqr)
 
     QRCodeUpload.objects.create(
         student=student,
