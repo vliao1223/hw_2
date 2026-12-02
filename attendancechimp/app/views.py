@@ -209,16 +209,17 @@ def createQRCodeUpload(request):
     if photo is None:
         return HttpResponseBadRequest("No Photo")
 
+    lecture = None
     decodedqr = decodeQR(photo)
     if decodedqr:
-        lecture = Lecture.objects.filter(qr_identifier=decodedqr)
+        lecture = Lecture.objects.filter(qr_identifier=decodedqr).first()
 
     QRCodeUpload.objects.create(
         student=student,
         lecture=lecture,
         photo=photo,
     )
-
+    
     if lecture is None:
         return JsonResponse({"error": "Invalid QR code"}, status=400)
 
