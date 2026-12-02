@@ -27,6 +27,9 @@ import zoneinfo
 import datetime
 CDT = zoneinfo.ZoneInfo("America/Chicago")
 
+from PIL import Image
+from pyzbar.pyzbar import decode
+
 logger = logging.getLogger(__name__) # set up tracking, auditing, and debugging
                                                                # allows using logger.warning(), logger.error(), 
                                                                # logger.info(), etc. Better than print() for debuggin... 
@@ -167,3 +170,11 @@ def getUploadsForCourse(course):
         if start <= upload_time <= end:
             good_uploads.append(upload)
     return good_uploads
+
+
+def decodeQR(qrcode):
+    img = Image.open(qrcode)
+    codes = decode(img)
+    if not codes:
+        return None
+    return codes[0].data.decode("utf-8")
